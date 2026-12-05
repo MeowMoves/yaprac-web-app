@@ -1,4 +1,4 @@
-package org.example.dto;
+package org.example.api.dto;
 
 import lombok.Data;
 

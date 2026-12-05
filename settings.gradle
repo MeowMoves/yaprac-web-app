@@ -6,13 +6,13 @@ include 'web:blog-rest'
 // Фасад
 include 'service-api:int-bus-blog-service-api'
 
-// Фасад апи
+// Имплементации фасада
 include 'service-api:blog-service-api'
 
 // Сервис
-include 'service-impl:int-bus-blog-service-impl'
+include 'service-impl:int-bus-blog-service'
 
-// Имплементации
+// Имплементации сервиса
 include 'service-impl:blog-service'
 
 // Ютилсы

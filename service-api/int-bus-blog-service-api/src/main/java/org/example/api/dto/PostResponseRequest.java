@@ -1,11 +1,11 @@
-package org.example.dto;
+package org.example.api.dto;
 
 import lombok.Data;
 
 import java.util.List;
 
 @Data
-public class PageResponseRequest {
+public class PostResponseRequest {
 
     private List<PostSummaryRequest> posts;
     private boolean hasPrev;

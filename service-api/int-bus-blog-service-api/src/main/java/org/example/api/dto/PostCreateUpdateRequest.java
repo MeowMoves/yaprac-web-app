@@ -1,4 +1,4 @@
-package org.example.dto;
+package org.example.api.dto;
 
 import lombok.Data;
 
@@ -7,7 +7,7 @@ import java.util.List;
 @Data
 public class PostCreateUpdateRequest {
 
-    private Long id; // Используется только при редактировании
+    private Long id;
     private String title;
     private String text;
     private List<String> tags;

@@ -4,7 +4,13 @@ plugins {
 }
 
 dependencies {
-    implementation project(':service-api:blog-service-api')
+    // Апи фасада
+    implementation project(':service-api:int-bus-blog-service-api')
+    // Реализация фасада
+    implementation project(':service-impl:int-bus-blog-service')
+    // Апи сервиса
+    implementation project(':service-impl:blog-service')
+
     implementation "org.springframework:spring-webmvc:${springVersion}"
     implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
     compileOnly "jakarta.servlet:jakarta.servlet-api:${jakartaVersion}"

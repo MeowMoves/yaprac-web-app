@@ -14,6 +14,8 @@ ext {
     h2Version = '2.2.224'
     jacksonVersion = '2.17.0'
     jakartaVersion = '6.0.0'
+    mapstructVersion = '1.6.3'
+    lombokMapstructBindingVersion = '0.2.0'
 }
 
 allprojects {
@@ -26,8 +28,9 @@ subprojects {
     apply plugin: 'java'
 
     java {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
     }
 
     dependencies {

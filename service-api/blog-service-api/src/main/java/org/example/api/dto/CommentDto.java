@@ -1,9 +1,9 @@
-package org.example.dto;
+package org.example.api.dto;
 
 import lombok.Data;
 
 @Data
-public class CommentRequest {
+public class CommentDto {
 
     private Long id;
     private String text;
