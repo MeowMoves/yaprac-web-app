@@ -5,7 +5,7 @@ plugins {
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
-
+// Версии модулей
 ext {
     springVersion = '6.1.14'
     junitVersion = '5.10.2'
@@ -14,33 +14,45 @@ ext {
     h2Version = '2.2.224'
 }
 
-repositories {
-    mavenCentral()
+allprojects {
+    repositories {
+        mavenCentral()
+    }
 }
 
-dependencies {
-    // Spring Framework
-    implementation "org.springframework:spring-context:${springVersion}"
-    testImplementation "org.springframework:spring-test:${springVersion}"
+subprojects {
+    apply plugin: 'java'
 
-    // JUnit 5
-    testImplementation platform("org.junit:junit-bom:${junitVersion}")
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
 
-    // Mockito
-    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    dependencies {
+        // Spring Framework
+        implementation "org.springframework:spring-context:${springVersion}"
+        testImplementation "org.springframework:spring-test:${springVersion}"
 
-    // Lombok
-    compileOnly "org.projectlombok:lombok:${lombokVersion}"
-    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
-    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
-    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+        // JUnit 5
+        testImplementation platform("org.junit:junit-bom:${junitVersion}")
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-    // H2 Database
-    runtimeOnly "com.h2database:h2:${h2Version}"
-}
+        // Mockito
+        testImplementation "org.mockito:mockito-core:${mockitoVersion}"
 
-test {
-    useJUnitPlatform()
+        // Lombok
+        compileOnly "org.projectlombok:lombok:${lombokVersion}"
+        annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+        testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+        testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+        // H2 Database
+        runtimeOnly "com.h2database:h2:${h2Version}"
+    }
+
+    // Настройка тестов для всех модулей
+    test {
+        useJUnitPlatform()
+    }
 }
