@@ -5,13 +5,40 @@ plugins {
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
+
+ext {
+    springVersion = '6.1.14'
+    junitVersion = '5.10.2'
+    mockitoVersion = '5.12.0'
+    lombokVersion = '1.18.32'
+    h2Version = '2.2.224'
+}
+
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
+    // Spring Framework
+    implementation "org.springframework:spring-context:${springVersion}"
+    testImplementation "org.springframework:spring-test:${springVersion}"
+
+    // JUnit 5
+    testImplementation platform("org.junit:junit-bom:${junitVersion}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Mockito
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+
+    // Lombok
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    // H2 Database
+    runtimeOnly "com.h2database:h2:${h2Version}"
 }
 
 test {
