@@ -12,6 +12,8 @@ ext {
     mockitoVersion = '5.12.0'
     lombokVersion = '1.18.32'
     h2Version = '2.2.224'
+    jacksonVersion = '2.17.0'
+    jakartaVersion = '6.0.0'
 }
 
 allprojects {

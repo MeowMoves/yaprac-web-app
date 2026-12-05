@@ -1,3 +1,11 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
 dependencies {
-    implementation project(':service-api:blog-api')
+    implementation project(':service-api:blog-service-api')
+    implementation "org.springframework:spring-webmvc:${springVersion}"
+    implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+    compileOnly "jakarta.servlet:jakarta.servlet-api:${jakartaVersion}"
 }
