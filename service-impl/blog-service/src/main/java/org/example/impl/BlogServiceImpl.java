@@ -216,7 +216,7 @@ public class BlogServiceImpl implements BlogService {
 
     private String truncateText(String text, int maxLength) {
         if (text == null || text.length() <= maxLength) return text;
-        return text.substring(0, maxLength) + "…";
+        return text.substring(0, maxLength) + "...";
     }
 
 }

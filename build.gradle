@@ -16,6 +16,8 @@ ext {
     jakartaVersion = '6.0.0'
     mapstructVersion = '1.6.3'
     lombokMapstructBindingVersion = '0.2.0'
+    hamcrestVersion = '2.2'
+    jsonpathVersion = '2.9.0'
 }
 
 allprojects {
